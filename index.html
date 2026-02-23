@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Component</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="title">Progress</div>
+    <div class="progress-container">
+      <svg class="progress-ring" viewBox="0 0 120 120">
+        <title>Progress Component</title>
+        <circle class="progress-bg" cx="60" cy="60" r="52"/>
+        <circle class="progress-arc" cx="60" cy="60" r="52"/>
+      </svg>
+      <!-- <div class="progress-value">0%</div> -->
+    </div>
+    <div class="controls">
+      <input type="number" class="progress-input" id="progress-input" min="0" max="100" value="0"/>
+      <label class="label-input col-2" for="progress-input">Value</label>
+
+      <label class="toggle">
+        <input type="checkbox" id="toggle-animation"/>
+        <span class="slider"></span>
+      </label>
+      <label for="toggle-animation" class="col-2">Animate</label>
+
+      <label class="toggle">
+        <input type="checkbox" id="toggle-hide"/>
+        <span class="slider"></span>
+      </label>
+      <label for="toggle-hide" class="col-2">Hide</label>
+    </div>
+  </div>
+  <script type='module' src="app.js"></script>
+</body>
+</html>

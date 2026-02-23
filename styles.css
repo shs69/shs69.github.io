@@ -1,0 +1,191 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+:root {
+	--primary-color: #005bff;
+	--bg-color: #f5f7fa;
+	--text-color: #070707;
+	--toggle-on: #005bff;
+	--toggle-off: #ccd6e499;
+	--progress-bg: #e0e0e0;
+}
+
+body {
+	font-family:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+		sans-serif;
+	font-weight: 500;
+	background-color: var(--bg-color);
+	color: var(--text-color);
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.title {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.container {
+	position: relative;
+	width: 320px;
+	height: 568px;
+	/* border: 1px solid var(--primary-color); */
+	text-align: start;
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-evenly;
+	align-items: center;
+	gap: 10px;
+}
+
+.progress-container {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	margin: 10px;
+	width: 200px;
+	gap: 15px;
+	transition:
+		opacity 0.3s ease,
+		visibility 0.3s ease;
+}
+
+.progress-container.animated .progress-ring {
+	animation: rotate 1.7s linear infinite;
+	transform-origin: center;
+}
+
+@keyframes rotate {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.progress-container.hidden {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.progress-bg {
+	fill: none;
+	stroke: var(--progress-bg);
+	stroke-width: 8;
+}
+
+.progress-arc {
+	fill: none;
+	stroke: var(--primary-color);
+	stroke-width: 8;
+	stroke-linecap: round;
+	stroke-dashoffset: 0;
+	transition: stroke-dashoffset 0.2s ease;
+	transform-origin: center;
+}
+
+.progress-ring {
+	width: 200px;
+	height: 200px;
+	transform: rotate(-90deg);
+}
+
+.progress-input {
+	text-align: center;
+	border-radius: 30px;
+	outline: none;
+	border: 1px solid;
+	padding: 5.25px;
+	grid-column: 1;
+	justify-self: end;
+	width: 46px;
+	-moz-appearance: textfield;
+	appearance: none;
+	font-weight: 500;
+}
+
+.progress-input::-webkit-outer-spin-button,
+.progress-input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	appearance: none;
+	margin: 0;
+}
+
+.controls {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	padding: 10px;
+	gap: 20px;
+}
+
+.col-2 {
+	grid-column: 2;
+	justify-self: start;
+}
+
+.toggle {
+	position: relative;
+	display: inline-block;
+	width: 46px;
+	height: 28px;
+	grid-column: 1;
+	justify-self: end;
+}
+
+.toggle input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.toggle .slider {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	cursor: pointer;
+	background-color: var(--toggle-off);
+	transition: background-color 0.3s ease;
+	border-radius: 28px;
+}
+
+.toggle .slider::before {
+	position: absolute;
+	content: "";
+	height: 22px;
+	width: 22px;
+	left: 3px;
+	bottom: 3px;
+	background-color: var(--bg-color);
+	transition: transform 0.3s ease;
+	border-radius: 50%;
+}
+
+.toggle input:checked + .slider {
+	background-color: var(--toggle-on);
+}
+
+.toggle input:checked + .slider::before {
+	transform: translateX(18px);
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+	.container {
+		flex-direction: row;
+		height: 320px;
+		width: 568px;
+	}
+}
